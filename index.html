@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101812">
+<title>OPERATION STRIKE — Multijoueur</title>
+<style>
+:root{--bg:#0b100d;--panel:#141d17;--panel2:#1c2920;--line:#344b38;--lime:#b7e36a;--muted:#a4b29f;--red:#e47761;--blue:#75b9e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b3d2c,#0b100d 65%);color:#edf2e8;font:14px system-ui,Arial;min-height:100vh}
+button,input{font:inherit}button{border:1px solid var(--line);background:#26372b;color:#eff5e9;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:var(--lime);color:#172114;border:0}button.ghost{background:transparent}button.danger{border-color:#78483d;background:#38221e}button:disabled{opacity:.4}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #344b3877;background:#0b100de8;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.logo{font-weight:950;letter-spacing:1.5px;color:var(--lime);font-size:18px}.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.wrap{max-width:1120px;margin:auto;padding:18px 14px 40px}.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2px}.hero{padding:18px 4px 20px}.hero h1{font-size:clamp(28px,6vw,46px);line-height:1;margin:7px 0}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{background:linear-gradient(145deg,#17221a,#101812);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 35px #0003}.panel h2{font-size:16px;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mode{padding:14px;border:1px solid #3c5540;border-radius:12px;background:#1a281e;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}.mode b{font-size:15px}.mode p{font-size:12px;color:var(--muted);margin:6px 0 12px}.mode button{width:100%}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.inputrow{display:flex;gap:8px;margin-top:10px}.inputrow input{min-width:0;flex:1;background:#0c130e;border:1px solid #405543;border-radius:10px;color:white;padding:11px;text-transform:uppercase;letter-spacing:2px}.tag{border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--muted);font-size:11px}.online{color:var(--lime)}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team{background:#101812;border:1px solid var(--line);border-radius:12px;padding:11px}.team.blue{border-top:3px solid var(--blue)}.team.red{border-top:3px solid var(--red)}.player{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.player:last-child{border:0}.avatar{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#334637;margin-right:7px;font-size:12px}.chat{height:260px;overflow:auto;background:#0c130e;border:1px solid var(--line);border-radius:10px;padding:10px}.msg{font-size:12px;margin:0 0 9px;overflow-wrap:anywhere}.msg b{color:var(--lime)}.chatinput{display:flex;gap:7px;margin-top:8px}.chatinput input{min-width:0;flex:1;background:#0c130e;border:1px solid #405543;border-radius:9px;padding:10px;color:white}.voicebox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.voice{padding:12px;border:1px solid var(--line);border-radius:11px;background:#1a281e}.voice strong{display:block;margin-bottom:4px}.voice small{color:var(--muted)}.status{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}.footer{margin-top:14px;font-size:11px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#000b;z-index:8;display:grid;place-items:center;padding:16px}.modal{width:min(440px,100%);background:#141d17;border:1px solid var(--line);border-radius:16px;padding:18px}.modal h2{margin-top:0}.modal input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0b100d;color:white;margin:8px 0 12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#26372b;border:1px solid var(--lime);padding:10px 14px;border-radius:10px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding-top:10px}.hero{padding-top:14px}.panel{padding:13px}.cards{grid-template-columns:1fr 1fr}.voicebox{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.players{grid-template-columns:1fr}.logo{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="logo">OPERATION STRIKE<small>TACTICAL MULTIPLAYER NETWORK</small></div><div class="row"><span class="tag"><span class="online">●</span> RÉSEAU DÉMO</span><button class="ghost" id="profile">SOLDAT ▾</button></div></header>
+<main class="wrap">
+ <section class="hero"><div class="eyebrow">CENTRE DE COMMANDEMENT</div><h1>JOUE EN <span style="color:var(--lime)">ESCOUADE.</span></h1><div class="muted">Rejoins tes amis, trouve une équipe et prépare ton opération.</div></section>
+ <div class="layout">
+  <div style="display:grid;gap:14px">
+   <section class="panel"><div class="row"><h2>Choisir une partie</h2><span class="tag">JUSQU'À 20 VS 20</span></div>
+    <div class="cards">
+     <div class="mode"><div><b>🌐 Partie rapide</b><p>Trouve une partie publique et rejoins d'autres joueurs.</p></div><button class="primary" id="quick">RECHERCHER</button></div>
+     <div class="mode"><div><b>🔒 Créer un salon privé</b><p>Crée un salon et invite tes amis avec un code.</p></div><button id="create">CRÉER UN SALON</button></div>
+     <div class="mode"><div><b>🎟️ Rejoindre un ami</b><p>Saisis le code d'invitation de ton escouade.</p><div class="inputrow"><input id="joinCode" maxlength="8" placeholder="CODE SALON"><button id="join">GO</button></div></div></div>
+     <div class="mode"><div><b>🏆 Classement</b><p>Consulte ton grade et tes statistiques de combat.</p></div><button class="ghost" id="ranking">VOIR MON PROFIL</button></div>
+    </div>
+   </section>
+   <section class="panel hidden" id="lobby">
+    <div class="row"><div><div class="eyebrow">SALON D'ATTENTE</div><h2 id="lobbyTitle" style="margin:5px 0">Opération privée</h2></div><span class="tag online" id="lobbyState">EN ATTENTE</span></div>
+    <div class="row"><div><span class="muted">CODE D'INVITATION</span><div style="font-size:25px;font-weight:950;letter-spacing:5px;color:var(--lime)" id="roomCode">STRIKE</div></div><button id="copy">COPIER LE CODE</button></div>
+    <div class="row"><span class="muted">Carte : Quartier industriel · Mode : Domination</span><span class="tag" id="count">1 / 40</span></div>
+    <div class="players">
+     <div class="team blue"><div class="row"><b style="color:var(--blue)">ÉQUIPE BLEUE</b><span class="tag" id="blueCount">1/20</span></div><div id="bluePlayers"></div></div>
+     <div class="team red"><div class="row"><b style="color:var(--red)">ÉQUIPE ROUGE</b><span class="tag" id="redCount">0/20</span></div><div id="redPlayers"></div></div>
+    </div>
+    <div class="row" style="margin-top:13px"><button class="ghost" id="leave">QUITTER LE SALON</button><button class="primary" id="launch">PRÉPARER LA PARTIE</button></div>
+    <p class="status" id="lobbyNote">Les vrais joueurs apparaîtront après connexion du serveur multijoueur.</p>
+   </section>
+   <section class="panel"><h2>Canaux de communication</h2><div class="voicebox">
+    <div class="voice"><strong>🎙️ Micro</strong><small id="micState">Désactivé</small><button id="mic" style="width:100%;margin-top:9px">ACTIVER MICRO</button></div>
+    <div class="voice"><strong>🔊 Haut-parleur</strong><small id="soundState">Activé</small><button id="sound" style="width:100%;margin-top:9px">COUPER LE SON</button></div>
+   </div><div class="status" id="voiceInfo">Le navigateur demandera l'autorisation du microphone.</div></section>
+  </div>
+  <div style="display:grid;gap:14px;align-content:start">
+   <section class="panel"><div class="row"><h2>Chat d'escouade</h2><span class="tag"># GÉNÉRAL</span></div><div class="chat" id="chat">
+    <p class="msg"><b>SYSTÈME</b> Bienvenue sur OPERATION STRIKE.</p><p class="msg"><b>SYSTÈME</b> Crée un salon ou rejoins un ami pour commencer.</p>
+   </div><div class="chatinput"><input id="message" maxlength="180" placeholder="Écrire un message…"><button id="send">ENVOYER</button></div></section>
+   <section class="panel"><h2>Ton opérateur</h2><div class="row"><div><b style="font-size:18px">RECRUE_047</b><div class="muted">Niveau 1 · Recrue</div></div><span style="font-size:32px">🪖</span></div><div class="row"><span class="muted">Expérience</span><b>120 / 500 XP</b></div><div style="height:7px;background:#2c3a2f;border-radius:8px;overflow:hidden"><div style="width:24%;height:100%;background:var(--lime)"></div></div><div class="row" style="margin-top:13px"><span class="muted">Victoires</span><b>0</b><span class="muted">Éliminations</span><b>0</b></div></section>
+   <section class="panel"><h2>Règles de l'escouade</h2><p class="muted" style="font-size:12px;line-height:1.7;margin-bottom:0">• Respecte les autres joueurs.<br>• Le micro peut être coupé à tout moment.<br>• Invite uniquement les personnes que tu souhaites dans ton salon privé.<br>• Les salons publics pourront être modérés.</p></section>
+  </div>
+ </div>
+ <p class="footer">OPERATION STRIKE · Prototype d'interface multijoueur. Cette version fonctionne comme démonstration locale : chat, salons et matchmaking ne sont pas synchronisés entre appareils.</p>
+</main>
+<div class="modalback hidden" id="modal"><div class="modal"><h2 id="modalTitle">Créer un salon</h2><p class="muted" id="modalDesc">Choisis les paramètres de ton salon.</p><label>Nom du salon</label><input id="roomName" maxlength="24" value="Escouade Alpha"><div class="row"><button class="ghost" id="cancel">ANNULER</button><button class="primary" id="confirm">CRÉER</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let room=null,micOn=false,soundOn=true,stream=null;
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.opacity=0,1800)}
+function addMsg(who,msg){let p=document.createElement('p');p.className='msg';let b=document.createElement('b');b.textContent=who+' ';p.append(b,document.createTextNode(msg));$('chat').append(p);$('chat').scrollTop=$('chat').scrollHeight}
+function code(){return 'OS-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function showRoom(){ $('lobby').classList.remove('hidden');$('roomCode').textContent=room.code;$('lobbyTitle').textContent=room.name;$('count').textContent='1 / 40';$('blueCount').textContent='1/20';$('redCount').textContent='0/20';$('bluePlayers').innerHTML='';$('redPlayers').innerHTML='';let p=document.createElement('div');p.className='player';p.innerHTML='<span><span class="avatar">🪖</span>RECRUE_047 <span class="online">●</span></span><b>HÔTE</b>';$('bluePlayers').append(p);$('lobbyNote').textContent='Tu es dans le salon. Partage le code avec tes amis. Les vrais joueurs nécessitent le serveur en ligne.';addMsg('SYSTÈME','Salon '+room.code+' créé. Bienvenue dans l’escouade.')}
+$('create').onclick=()=>{$('modalTitle').textContent='Créer un salon privé';$('modalDesc').textContent='Tes amis pourront rejoindre avec le code généré.';$('roomName').value='Escouade Alpha';$('modal').classList.remove('hidden')};
+$('cancel').onclick=()=>$('modal').classList.add('hidden');
+$('confirm').onclick=()=>{room={code:code(),name:$('roomName').value.trim()||'Salon privé'};$('modal').classList.add('hidden');showRoom();toast('Salon de démonstration créé')};
+$('join').onclick=()=>{let c=$('joinCode').value.trim().toUpperCase();if(c.length<4){toast('Entre un code valide');return}room={code:c,name:'Salon rejoint'};showRoom();$('lobbyNote').textContent='Code saisi. La vérification nécessite un serveur multijoueur.';toast('Aperçu du salon ouvert')};
+$('quick').onclick=()=>{room={code:code(),name:'Partie rapide — recherche'};showRoom();$('lobbyState').textContent='RECHERCHE DÉMO';$('lobbyNote').textContent='Recherche simulée. Aucun matchmaking réel n’est connecté.';toast('Recherche de partie simulée')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(room.code);toast('Code copié')}catch(e){toast('Code : '+room.code)}};
+$('leave').onclick=()=>{$('lobby').classList.add('hidden');room=null;toast('Tu as quitté le salon')};
+$('launch').onclick=()=>toast('Le lancement réel attend le serveur de partie 20v20.');
+$('send').onclick=()=>{let v=$('message').value.trim();if(!v)return;addMsg('RECRUE_047',v);$('message').value=''};
+$('message').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+$('sound').onclick=()=>{soundOn=!soundOn;$('soundState').textContent=soundOn?'Activé':'Coupé';$('sound').textContent=soundOn?'COUPER LE SON':'RÉACTIVER LE SON';toast(soundOn?'Son activé':'Son coupé')};
+$('mic').onclick=async()=>{if(!micOn){try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone non pris en charge');stream=await navigator.mediaDevices.getUserMedia({audio:true});micOn=true;$('micState').textContent='Micro autorisé';$('mic').textContent='COUPER MICRO';$('voiceInfo').textContent='Microphone autorisé localement.';toast('Micro autorisé localement')}catch(e){toast('Autorise le microphone dans ton navigateur');$('voiceInfo').textContent='Accès micro refusé ou indisponible.'}}else{stream?.getTracks().forEach(t=>t.stop());stream=null;micOn=false;$('micState').textContent='Désactivé';$('mic').textContent='ACTIVER MICRO';toast('Micro coupé')}};
+$('ranking').onclick=()=>toast('Profil de démonstration');
+$('profile').onclick=()=>toast('Profil RECRUE_047 · Niveau 1');
+})();
+</script>
+</body>
+</html>
